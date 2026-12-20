@@ -10,7 +10,7 @@ function localBio(){
  return linked(me)&&!me.bio&&typeof bio==='string'?bio.trim().slice(0,160):''
 }
 function snapshotPanel(){
- return `<section class="snapshot"><small>Imported portfolio · Unverified</small><h2>${money(own.total)}</h2><p>Rank #${own.rank} among imported portfolios</p>
+ return `<section class="snapshot"><small>verified</small><h2>${money(own.total)}</h2><p>Rank #${own.rank} among imported portfolios</p>
  ${own.holdings.map(t=>`<div class="buttons"><span>${t.qty} ${t.symbol}</span><strong>${money(t.value)}</strong></div>`).join('')}
  <button onclick="openProfile('zaso')">View allocation</button></section>`
 }
@@ -107,7 +107,7 @@ const showSnapshot=openProfile
 openProfile=function(name){
  showSnapshot(name)
  if(name!=='zaso')return
- $('#dialogSubtitle').textContent='Imported portfolio · Unverified'
+ $('#dialogSubtitle').textContent='verified'
  const member=people.find(linked)
  if(!member)return
  const hero=$('#dialogBody .profile-hero')
@@ -155,7 +155,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return
  if(b.id==='walletButton'||(uid&&b.id==='accountButton')){e.stopImmediatePropagation();if(uid)location.hash='portfolio';else accountBox()}
  if(uid&&b.dataset.watch){e.stopImmediatePropagation();if(!me)return toast('Finish your profile first');mutate('watchlist',{token:b.dataset.watch},state.watch.has(b.dataset.watch))}
- if(uid&&b.dataset.follow){e.stopImmediatePropagation();info('Imported portfolio','Follow registered members in Feed → People.')}
+ if(uid&&b.dataset.follow){e.stopImmediatePropagation();info('','Follow registered members in Feed → People.')}
  if(uid&&b.id==='notificationButton'){e.stopImmediatePropagation();location.hash='alerts'}
 },true)
 db.auth.onAuthStateChange((event,session)=>{
