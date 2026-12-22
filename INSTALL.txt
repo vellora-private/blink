@@ -1,0 +1,28 @@
+BLINK • Trader-only leaderboard and profile coins
+
+This is an update for the existing BLINK site with Supabase Auth and blink_profiles.
+The interactive chart and Supabase account code are included.
+
+1. In the existing Supabase SQL Editor run the included blink-sync.sql once,
+   even if you ran an earlier version. The script keeps existing synced books
+   and adds coin privacy controls. Do not run the original blink.sql or
+   paper-ranking.sql again. Stop if SQL fails.
+2. Upload config.js, paper.js and ranking.js together next to index.html.
+   Leave your other files, domain and Supabase keys alone. If you already
+   customized labels, put them in the new config.js. Keep all its fields.
+3. Sign in, open Trade, choose DEX prices, and wait for Synced to account.
+   A filled order qualifies a profile. Guest accounts, generated practice
+   prices, unfilled orders alone, imported portfolios and archived manual
+   scores never appear. Only signed-in members can view the rankings.
+4. Open Profile to see open positions. Your quantity and average cost stay
+   private. Share coin names with members also shares mint addresses and
+   applies to future open coins until disabled. Click a trader to view
+   their shared coins. Search by name, shared symbol or mint.
+
+Rank uses virtual equity, including uninvested cash. Selling everything
+leaves you ranked while resetting clears your history and rank. Missing
+position quotes pause ranking. Quotes and limits refresh while Trade is
+visible, about every 15 seconds. The board shows the last server valuation.
+A new synced account starts with $10,000. Local history is not imported.
+Use Export old history on your original signed-in browser to save a copy.
+No real funds move. Keep this clear when naming the feature in config.js.
