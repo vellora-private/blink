@@ -2,13 +2,13 @@
 // Short badges work best on mobile. DEX prices use simulated orders.
 // Practice uses a separate account and generated prices.
 window.BLINK_TRADING = {
-  name: "Paper Trading",
-  badge: "Paper",
+  name: "Live Trading",
+  badge: "Live",
   board: "Trader leaderboard",
   holdings: "Open positions",
-  funds: "Virtual funds",
+  funds: " funds",
   market: "DEX prices",
-  practice: "Practice",
+  practice: "Live",
   practiceMarket: "Synthetic market",
   practiceFeed: "Synthetic prices",
   practiceInfo: "Synthetic tokens and prices · Separate practice balance",
